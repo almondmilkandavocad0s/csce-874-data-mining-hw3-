@@ -38,9 +38,9 @@ if(is.null(argsL$data)) {
 if(is.null(argsL$k)) {
   cat('Cluster number missed. Use --help')
   q(save="no")
-} else {argsL$k=as.numeric(argsL$k)}
+} else {k=as.numeric(argsL$k)}
 
-if(!is.null(argsL$e) & !is.null(args$i)) {
+if(!is.null(argsL$e) & !is.null(argsL$i)) {
   cat("--d and --i cannot be used at the same time.")
   q(save="no")
 }
@@ -51,7 +51,7 @@ if(is.null(argsL$e)) {
 } else {argsL$e=as.numeric(argsL$e)}
 
 ## iteration default
-if(is.null(argsL$e)) {
+if(is.null(argsL$i)) {
   argsL$i=Inf
 } else {argsL$i=as.numeric(argsL$i)}
 
@@ -78,8 +78,8 @@ new.ctr=function(grpdata){
   return(ctrs)
 }
 
-
-
+t.start = proc.time()
+data=read.csv(argsL$data)
 #initiate centers randomly
 #seed
 ctr.init=sample(c(1:nrow(data)),k,replace = F)
@@ -91,7 +91,7 @@ d=matrix(Inf,nrow(data),k) # ensure that the d.change will be Inf at first itera
 statement=TRUE
 
 # stops when any part of statement does not meet
-while (statement) {
+while (statement){
   ctrs.old=ctrs
   d.old=d
   d=ssd(data,k,ctrs)
@@ -101,3 +101,9 @@ while (statement) {
   x=x+1
   statement=x<argsL$i & d.change>argsL$e
 }
+t.proc=(proc.time()-t.start)[3]
+
+prefix=unlist(strsplit(argsL$data, "[.]"))[1]
+write.table(ctrs,paste0(prefix,".ctr.csv"),quote = F)
+write.table(grpdata,paste0(prefix,".grp.csv"),row.names = F,quote = F)
+cat("Kmeans finished after", x, "iterations in",t.proc,"seconds\n")
