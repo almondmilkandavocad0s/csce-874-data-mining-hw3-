@@ -56,8 +56,6 @@ if(is.null(argsL$i)) {
 } else {argsL$i=as.numeric(argsL$i)}
 
 
-library(tidyverse)
-library(dplyr) #need dplyr version 1.0.3 and above
 
 ssd=function(data,k,ctrs){
   for(i in 1:k){
@@ -68,12 +66,12 @@ ssd=function(data,k,ctrs){
 }
 
 grp.data=function(data,d){
-  grpdata=data %>% mutate(grp=unlist(apply(d, 1,which.min)))
+  grpdata=data$grp=unlist(apply(d, 1,which.min))
   return(grpdata)
 }
 
 new.ctr=function(grpdata){
-  ctrs = grpdata %>% group_by(grp) %>% summarise(across(everything(), list(mean)))
+  ctrs = aggregate(.~grp,data=grpdata,"mean")
   ctrs$grp = NULL
   return(ctrs)
 }
@@ -105,5 +103,5 @@ t.proc=(proc.time()-t.start)[3]
 
 prefix=unlist(strsplit(argsL$data, "[.]"))[1]
 write.table(ctrs,paste0(prefix,".ctr.csv"),quote = F)
-write.table(grpdata,paste0(prefix,".grp.csv"),row.names = F,quote = F)
+write.table(grpdata,paste0(prefix,".grp.csv"),quote = F)
 cat("Kmeans finished after", x, "iterations in",t.proc,"seconds\n")
