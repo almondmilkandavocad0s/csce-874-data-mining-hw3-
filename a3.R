@@ -66,7 +66,8 @@ ssd=function(data,k,ctrs){
 }
 
 grp.data=function(data,d){
-  grpdata=data$grp=unlist(apply(d, 1,which.min))
+  grpdata=data
+  grpdata$grp=unlist(apply(d, 1,which.min))
   return(grpdata)
 }
 
@@ -105,3 +106,5 @@ prefix=unlist(strsplit(argsL$data, "[.]"))[1]
 write.table(ctrs,paste0(prefix,".ctr.csv"),quote = F)
 write.table(grpdata,paste0(prefix,".grp.csv"),quote = F)
 cat("Kmeans finished after", x, "iterations in",t.proc,"seconds\n")
+
+
