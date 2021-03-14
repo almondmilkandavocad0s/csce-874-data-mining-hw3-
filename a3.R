@@ -100,11 +100,13 @@ while (statement){
   x=x+1
   statement=x<argsL$i & d.change>argsL$e
 }
+
 t.proc=(proc.time()-t.start)[3]
+cat("Kmeans finished after", x, "iterations in",t.proc,"seconds\n output centers and groups ...\n")
 
 prefix=unlist(strsplit(argsL$data, "[.]"))[1]
 write.table(ctrs,paste0(prefix,".ctr.csv"),quote = F)
 write.table(grpdata,paste0(prefix,".grp.csv"),quote = F)
-cat("Kmeans finished after", x, "iterations in",t.proc,"seconds\n")
+
 
 
